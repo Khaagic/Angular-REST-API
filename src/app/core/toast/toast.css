@@ -1,0 +1,13 @@
+p {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 24px;
+  width: max-content;
+  max-width: 90vw;
+  padding: 12px 20px;
+  border-radius: var(--radius-control);
+  background: var(--text);
+  color: #fff;
+  transform: translateX(-50%);
+}

@@ -1,0 +1,27 @@
+<main class="page">
+  <form class="panel narrow" [formRoot]="form">
+    <h1>Log in</h1>
+    <p class="muted">Log in to place your order. Your cart is saved.</p>
+
+    <app-form-field label="Email" [field]="form.email">
+      <input class="input" type="email" autocomplete="email" [formField]="form.email" />
+    </app-form-field>
+    <app-form-field label="Password" [field]="form.password">
+      <input
+        class="input"
+        type="password"
+        autocomplete="current-password"
+        [formField]="form.password"
+      />
+    </app-form-field>
+
+    @for (error of form().errors(); track error) {
+      <p class="note error" role="alert">{{ error.message }}</p>
+    }
+    <button class="btn full" [disabled]="form().submitting()">Log in</button>
+    <p>
+      New here?
+      <a routerLink="/register" queryParamsHandling="preserve"><b>Create an account</b></a>
+    </p>
+  </form>
+</main>

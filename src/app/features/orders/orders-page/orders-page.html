@@ -1,0 +1,55 @@
+<main class="page">
+  <h1>My orders</h1>
+
+  <app-async-state [loading]="!result()" [error]="orders.error()" (retry)="orders.reload()">
+    @if (result(); as result) {
+      @if (result.items.length === 0) {
+        <div class="panel empty">
+          <h2>No orders yet</h2>
+          <p class="muted">Your orders will be here.</p>
+          <a class="btn" routerLink="/products">See products</a>
+        </div>
+      } @else {
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Date</th>
+              <th>Products</th>
+              <th class="number">Total</th>
+              <th>Status</th>
+              <th><span class="sr-only">Open</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (order of result.items; track order.id) {
+              <tr>
+                <td>
+                  <b>{{ order.id }}</b>
+                </td>
+                <td class="muted">{{ order.createdAt | date: 'd MMM y' }}</td>
+                <td data-label="Products">{{ order.items.length }}</td>
+                <td class="number">
+                  <b>{{ order.total | currency }}</b>
+                </td>
+                <td><app-status-badge [status]="order.status" /></td>
+                <td class="number">
+                  <a
+                    class="btn second small"
+                    [routerLink]="['/orders', order.id]"
+                    [attr.aria-label]="'Open order ' + order.id"
+                    >Open</a
+                  >
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    }
+  </app-async-state>
+
+  @if (result(); as result) {
+    <app-pagination [page]="page()" [totalPages]="result.totalPages" (pageChange)="show($event)" />
+  }
+</main>

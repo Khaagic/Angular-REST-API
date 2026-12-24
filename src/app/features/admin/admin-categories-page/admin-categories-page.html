@@ -1,0 +1,56 @@
+<main class="page">
+  <h1>Categories</h1>
+
+  <div class="columns wide-left">
+    <app-async-state [loading]="!list()" [error]="categories.error()" (retry)="categories.reload()">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th class="number">In the shop</th>
+            <th><span class="sr-only">Edit</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (category of list(); track category.id) {
+            <tr>
+              <td>
+                <b>{{ category.name }}</b>
+              </td>
+              <td class="number muted">
+                {{ category.productCount }}
+                {{ category.productCount === 1 ? 'product' : 'products' }}
+              </td>
+              <td class="number">
+                <button
+                  class="btn second small"
+                  type="button"
+                  (click)="edit(category)"
+                  [attr.aria-label]="'Edit ' + category.name"
+                >
+                  Edit
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </app-async-state>
+
+    <form class="panel" [formRoot]="form">
+      <h2>{{ editing() ? 'Edit category' : 'Add a category' }}</h2>
+      <app-form-field label="Name" [field]="form.name">
+        <input class="input" placeholder="For example, Clothes" [formField]="form.name" />
+      </app-form-field>
+      @for (error of form().errors(); track error) {
+        <p class="note error" role="alert">{{ error.message }}</p>
+      }
+      <button class="btn full" [disabled]="form().submitting()">
+        {{ editing() ? 'Save category' : 'Add category' }}
+      </button>
+      @if (editing()) {
+        <button class="btn second full" type="button" (click)="edit(null)">Cancel</button>
+      }
+    </form>
+  </div>
+</main>

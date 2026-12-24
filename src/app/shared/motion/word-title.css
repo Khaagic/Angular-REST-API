@@ -1,0 +1,16 @@
+.word {
+  display: inline-block;
+}
+
+:host(.reveal) .word {
+  opacity: 0;
+  transform: translateY(0.6em);
+}
+:host(.reveal.shown) .word {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease,
+    transform 1.2s var(--ease-out);
+  transition-delay: calc(var(--i) * 80ms);
+}

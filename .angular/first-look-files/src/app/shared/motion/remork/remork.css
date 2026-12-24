@@ -1,0 +1,34 @@
+:host {
+  --one: calc(var(--unit) * var(--remork-size, 1));
+  display: block;
+  position: relative;
+  width: calc(440 * var(--one));
+  height: calc(140 * var(--one));
+}
+img {
+  position: absolute;
+}
+
+.body {
+  left: 0;
+  top: 0;
+  width: calc(260 * var(--one));
+  height: calc(140 * var(--one));
+  animation: bump 0.8s var(--ease-both) infinite alternate;
+}
+.wheel {
+  left: calc(var(--x) * var(--one));
+  top: calc(var(--y) * var(--one));
+  width: calc(var(--size) * var(--one));
+  height: calc(var(--size) * var(--one));
+  animation: spin 1.5s linear infinite;
+}
+/* The home page turns the light on at night with --remork-light: 1 */
+.light {
+  left: calc(236 * var(--one));
+  top: calc(78 * var(--one));
+  width: calc(190 * var(--one));
+  height: calc(66 * var(--one));
+  opacity: var(--remork-light, 0);
+  transition: opacity 1.2s var(--ease-both);
+}

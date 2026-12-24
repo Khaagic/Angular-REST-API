@@ -1,0 +1,272 @@
+/* Small parts that many pages use. */
+
+/* app-root is the container: @container and cqw below measure its width. */
+app-root {
+  display: block;
+  container-type: inline-size;
+  min-height: 100vh;
+}
+
+/* Page */
+.page {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  padding: 48px max(80px, calc((100cqw - 1240px) / 2)) 64px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.row.left {
+  justify-content: flex-start;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.columns.wide-left {
+  grid-template-columns: 1.7fr 1fr;
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.panel.narrow {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.panel.empty {
+  justify-items: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.muted {
+  color: var(--muted);
+}
+.sold-out {
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}
+.price {
+  font-size: 26px;
+  font-weight: 600;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.line.total {
+  font-size: 17px;
+  font-weight: 600;
+}
+.pre-line {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.note.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* Buttons and links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease-out),
+    background 0.2s;
+}
+.btn:hover {
+  background: var(--primary-dark);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn.second {
+  border-color: var(--field-border);
+  background: #fff;
+  color: var(--text);
+}
+.btn.second:hover {
+  background: var(--primary-soft);
+}
+.btn.danger {
+  border-color: var(--danger);
+  background: #fff;
+  color: var(--danger);
+}
+.btn.danger:hover {
+  background: var(--danger-soft);
+}
+.btn.small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.btn.full {
+  width: 100%;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  text-decoration: none;
+}
+.link:hover {
+  color: var(--text);
+}
+
+/* Filter buttons in a row */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+.chips [aria-pressed='true'] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Fields */
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 400;
+}
+.input[aria-invalid='true'] {
+  border: 2px solid var(--danger);
+}
+
+/* Tables. On a phone each row becomes a card. */
+.table {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--radius-card);
+  background: #fff;
+}
+.table th {
+  padding: 14px 12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: left;
+}
+.table td {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+.table tbody:first-child tr:first-child td {
+  border-top: 0;
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: 24px;
+}
+.table .number {
+  text-align: right;
+}
+
+@container (max-width: 900px) {
+  h1 {
+    font-size: 30px;
+  }
+  .page {
+    gap: 16px;
+    padding: 24px 16px 40px;
+  }
+  .columns,
+  .columns.wide-left {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .panel {
+    padding: 16px;
+  }
+
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: center;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .table tr:first-child {
+    border-top: 0;
+  }
+  .table td,
+  .table td:first-child {
+    padding: 0;
+    border: 0;
+  }
+  .table td[data-label]::before {
+    content: attr(data-label);
+    margin-right: 6px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+}

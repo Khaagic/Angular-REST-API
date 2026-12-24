@@ -1,0 +1,15 @@
+.text {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.text > * {
+  animation: move-up 1s var(--ease-out) 0.15s backwards;
+}
+.stock {
+  color: var(--primary);
+}
+/* The same name as the clicked picture in the list. */
+app-product-picture {
+  view-transition-name: product-picture;
+}

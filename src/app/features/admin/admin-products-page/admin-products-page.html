@@ -1,0 +1,61 @@
+<main class="page">
+  <div class="row">
+    <h1>Products</h1>
+    <a class="btn" routerLink="/admin/products/new">Add product</a>
+  </div>
+
+  <app-async-state
+    [shapes]="8"
+    [loading]="!result()"
+    [error]="products.error()"
+    (retry)="products.reload()"
+  >
+    @if (result(); as result) {
+      <table class="table">
+        <thead>
+          <tr>
+            <th><span class="sr-only">Picture</span></th>
+            <th>Name</th>
+            <th>Category</th>
+            <th class="number">Price</th>
+            <th class="number">Stock</th>
+            <th>In shop</th>
+            <th><span class="sr-only">Edit</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of result.items; track product.id) {
+            <tr>
+              <td><app-product-picture [url]="product.imageUrl" /></td>
+              <td class="name">
+                <b>{{ product.name }}</b>
+              </td>
+              <td class="muted">{{ product.categoryName }}</td>
+              <td class="number">{{ product.price | currency }}</td>
+              <td class="number" [class.zero]="product.stock === 0" data-label="Stock">
+                {{ product.stock }}
+              </td>
+              <td class="muted">{{ product.active ? 'Visible' : 'Hidden' }}</td>
+              <td class="number">
+                <a
+                  class="btn second small"
+                  [routerLink]="['/admin/products', product.id]"
+                  [attr.aria-label]="'Edit ' + product.name"
+                  >Edit</a
+                >
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="muted">No products yet.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </app-async-state>
+
+  @if (result(); as result) {
+    <app-pagination [page]="page()" [totalPages]="result.totalPages" (pageChange)="show($event)" />
+  }
+</main>

@@ -1,0 +1,58 @@
+<main class="page">
+  <div class="row">
+    <h1>Products</h1>
+    <app-search-box
+      label="Search products"
+      [value]="search() ?? ''"
+      (search)="show({ search: $event || null })"
+    />
+  </div>
+
+  <div class="chips" role="group" aria-label="Categories">
+    @for (category of categoryButtons(); track category.id) {
+      <button
+        type="button"
+        [attr.aria-pressed]="category.id === (categoryId() || undefined)"
+        (click)="show({ categoryId: category.id ?? null })"
+      >
+        {{ category.name }}
+      </button>
+    }
+  </div>
+
+  <app-async-state
+    look="cards"
+    [shapes]="8"
+    [loading]="!result()"
+    [error]="products.error()"
+    (retry)="reload()"
+  >
+    @if (result(); as result) {
+      <div class="grid" [attr.aria-busy]="products.isLoading()">
+        @for (product of result.items; track product.id) {
+          <app-product-card [product]="product" />
+        } @empty {
+          <div class="panel empty">
+            <h2>No products found</h2>
+            <p class="muted">Try another word or category.</p>
+            <button
+              class="btn second"
+              type="button"
+              (click)="show({ search: null, categoryId: null })"
+            >
+              Clear search
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </app-async-state>
+
+  @if (result(); as result) {
+    <app-pagination
+      [page]="page()"
+      [totalPages]="result.totalPages"
+      (pageChange)="show({ page: $event })"
+    />
+  }
+</main>

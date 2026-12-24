@@ -1,0 +1,31 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 24px;
+}
+.panel.empty {
+  grid-column: 1 / -1;
+}
+
+app-product-card {
+  animation: move-up 1s var(--ease-out) backwards;
+}
+app-product-card:nth-child(4n + 2) {
+  animation-delay: 0.09s;
+}
+app-product-card:nth-child(4n + 3) {
+  animation-delay: 0.18s;
+}
+app-product-card:nth-child(4n + 4) {
+  animation-delay: 0.27s;
+}
+
+@container (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+  app-search-box {
+    max-width: none;
+  }
+}

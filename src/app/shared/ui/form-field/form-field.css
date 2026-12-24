@@ -1,0 +1,11 @@
+:host {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+label {
+  font-weight: 600;
+}
+p {
+  color: var(--danger);
+}

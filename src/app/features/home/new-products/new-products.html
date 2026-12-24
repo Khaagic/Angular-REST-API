@@ -1,0 +1,53 @@
+<div class="box" appPauseOffScreen>
+  <div
+    class="panel-open"
+    id="new-product"
+    role="tabpanel"
+    [attr.aria-labelledby]="'new-tab-' + selected()"
+  >
+    <a
+      class="stage"
+      #picture
+      [routerLink]="['/products', product().id]"
+      [attr.aria-label]="'Open ' + product().name"
+    >
+      <!-- track: a new product makes new elements, so their movement plays again. -->
+      @for (item of [product()]; track item.id) {
+        <span animate.leave="leaving">
+          <img [src]="item.imageUrl || 'images/products/no-picture.svg'" alt="" />
+        </span>
+      }
+    </a>
+
+    @for (item of [product()]; track item.id) {
+      <div class="text">
+        <span class="muted">{{ item.categoryName }}</span>
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <b class="price">{{ item.price | currency }}</b>
+        <button class="btn" type="button" (click)="add()">Add to cart</button>
+      </div>
+    }
+  </div>
+
+  <div class="tabs" #tabs role="tablist" aria-label="New products" (keydown)="useArrows($event)">
+    @for (item of products(); track item.id; let i = $index) {
+      <button
+        type="button"
+        role="tab"
+        [id]="'new-tab-' + i"
+        aria-controls="new-product"
+        [attr.aria-selected]="i === selected()"
+        [attr.aria-label]="item.name"
+        [tabindex]="i === selected() ? 0 : -1"
+        (click)="selected.set(i)"
+      >
+        <app-product-picture [url]="item.imageUrl" />
+        <span>{{ item.name }}</span>
+        @if (i === selected()) {
+          <i class="clock" (animationend)="next()"></i>
+        }
+      </button>
+    }
+  </div>
+</div>

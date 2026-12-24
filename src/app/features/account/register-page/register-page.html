@@ -1,0 +1,29 @@
+<main class="page">
+  <form class="panel narrow" [formRoot]="form">
+    <h1>Create an account</h1>
+
+    <app-form-field label="Name" [field]="form.name">
+      <input class="input" autocomplete="name" [formField]="form.name" />
+    </app-form-field>
+    <app-form-field label="Email" [field]="form.email">
+      <input class="input" type="email" autocomplete="email" [formField]="form.email" />
+    </app-form-field>
+    <app-form-field label="Password" hint="8 letters or more" [field]="form.password">
+      <input
+        class="input"
+        type="password"
+        autocomplete="new-password"
+        [formField]="form.password"
+      />
+    </app-form-field>
+
+    @for (error of form().errors(); track error) {
+      <p class="note error" role="alert">{{ error.message }}</p>
+    }
+    <button class="btn full" [disabled]="form().submitting()">Create account</button>
+    <p>
+      Have an account?
+      <a routerLink="/login" queryParamsHandling="preserve"><b>Log in</b></a>
+    </p>
+  </form>
+</main>

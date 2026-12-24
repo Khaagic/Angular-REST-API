@@ -1,0 +1,5 @@
+.cash {
+  padding: 16px;
+  border-radius: var(--radius-control);
+  background: var(--primary-soft);
+}

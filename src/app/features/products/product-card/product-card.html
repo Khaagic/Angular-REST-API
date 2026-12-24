@@ -1,0 +1,40 @@
+<article>
+  <!-- The name below is the link for the keyboard. This one is only for the mouse. -->
+  <a
+    class="picture"
+    [class.faded]="product().stock === 0"
+    [routerLink]="['/products', product().id]"
+    (click)="api.clicked.set(product())"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    <app-product-picture
+      #picture
+      [url]="product().imageUrl"
+      [style.view-transition-name]="transitionName()"
+    />
+  </a>
+  <div>
+    <small class="muted">{{ product().categoryName }}</small>
+    <h3>
+      <a [routerLink]="['/products', product().id]" (click)="api.clicked.set(product())">{{
+        product().name
+      }}</a>
+    </h3>
+  </div>
+  <div class="row">
+    <b>{{ product().price | currency }}</b>
+    @if (product().stock > 0) {
+      <button
+        class="btn second small"
+        type="button"
+        (click)="add()"
+        [attr.aria-label]="'Add ' + product().name"
+      >
+        Add
+      </button>
+    } @else {
+      <span class="sold-out">Sold out</span>
+    }
+  </div>
+</article>

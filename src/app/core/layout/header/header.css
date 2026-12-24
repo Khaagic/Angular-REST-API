@@ -1,0 +1,64 @@
+nav {
+  display: flex;
+  align-items: center;
+  gap: 12px 40px;
+  min-height: 72px;
+  padding: 14px max(80px, calc((100cqw - 1240px) / 2));
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.link {
+  gap: 8px;
+  color: var(--text);
+}
+.logo {
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.active {
+  font-weight: 600;
+}
+.space {
+  flex: 1;
+}
+.name {
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.count {
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@container (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding: 10px 16px;
+  }
+}
+/* On a phone the name and the cart are in the first row, the other links are below. */
+@container (max-width: 480px) {
+  nav {
+    gap: 0 20px;
+  }
+  nav::before {
+    content: '';
+    order: 1;
+    width: 100%;
+  }
+  .link:not(.logo, .cart) {
+    order: 2;
+  }
+  .name {
+    display: none;
+  }
+}

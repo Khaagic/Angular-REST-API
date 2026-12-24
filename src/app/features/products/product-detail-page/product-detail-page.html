@@ -1,0 +1,46 @@
+<main class="page">
+  <div><a class="link" routerLink="/products">← Back to products</a></div>
+
+  @if (notFound()) {
+    <div class="panel empty">
+      <h1>This product does not exist.</h1>
+      <a class="btn" routerLink="/products">See products</a>
+    </div>
+  } @else {
+    <app-async-state [loading]="!product()" [error]="resource.error()" (retry)="resource.reload()">
+      @if (product(); as product) {
+        <div class="columns">
+          <app-product-picture #picture [url]="product.imageUrl" [alt]="product.name" />
+          <div class="text">
+            <div>
+              <span class="muted">{{ product.categoryName }}</span>
+              <h1>{{ product.name }}</h1>
+            </div>
+            <span class="price">{{ product.price | currency }}</span>
+            <p class="pre-line">{{ product.description }}</p>
+
+            @if (product.stock === 0) {
+              <span class="sold-out">Sold out</span>
+            } @else {
+              <b class="stock">{{ product.stock }} in stock</b>
+              @if (canAdd() > 0) {
+                <div class="row left">
+                  <app-quantity-input
+                    [(value)]="quantity"
+                    [max]="canAdd()"
+                    [label]="product.name"
+                  />
+                  <button class="btn" type="button" (click)="add()">Add to cart</button>
+                </div>
+              } @else {
+                <p>All of them are in <a routerLink="/cart">your cart</a>.</p>
+              }
+            }
+            <hr />
+            <span class="muted">Pay in cash when your order arrives.</span>
+          </div>
+        </div>
+      }
+    </app-async-state>
+  }
+</main>

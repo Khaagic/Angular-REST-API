@@ -1,0 +1,106 @@
+.part {
+  display: grid;
+  gap: 28px;
+  padding: 80px max(80px, calc((100cqw - 1240px) / 2));
+}
+.part h2 {
+  font-size: 32px;
+}
+.soft {
+  background: var(--soft);
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px 24px;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  background: var(--info);
+  color: #fff;
+}
+.photo {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story .text {
+  display: grid;
+  gap: 20px;
+  align-content: center;
+  justify-items: start;
+  padding: 64px max(48px, calc((100cqw - 1240px) / 2)) 64px 64px;
+}
+.story h2 {
+  max-width: 12em;
+  font-size: 40px;
+  line-height: 1.12;
+}
+.story p {
+  max-width: 42ch;
+  font-size: 17px;
+}
+.story .btn {
+  border-color: #fff;
+  background: #fff;
+  color: var(--info);
+}
+.story .btn:hover {
+  background: var(--info-soft);
+}
+.story .btn:focus-visible {
+  outline-color: #fff;
+}
+
+/* The photo comes a little nearer while you scroll past it. */
+@supports (animation-timeline: view()) {
+  .photo img {
+    animation: come-near linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes come-near {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@container (max-width: 900px) {
+  .part {
+    gap: 20px;
+    padding: 48px 16px;
+  }
+  .part h2 {
+    font-size: 26px;
+  }
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+  .story {
+    grid-template-columns: 1fr;
+  }
+  .photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .story .text {
+    padding: 36px 16px 44px;
+  }
+  .story h2 {
+    font-size: 30px;
+  }
+}

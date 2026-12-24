@@ -1,0 +1,67 @@
+<main class="page">
+  <div><a class="link" routerLink="/admin/products">← Back to products</a></div>
+  <h1>{{ id() ? 'Edit product' : 'Add product' }}</h1>
+
+  @if (notFound()) {
+    <div class="panel empty"><p>This product does not exist.</p></div>
+  } @else {
+    <app-async-state
+      [loading]="loading()"
+      [error]="product.error() ?? categories.error()"
+      (retry)="reload()"
+    >
+      <div class="with-picture">
+        <form class="panel" [formRoot]="form">
+          <app-form-field label="Name" [field]="form.name">
+            <input class="input" [formField]="form.name" />
+          </app-form-field>
+          <app-form-field label="Category" [field]="form.categoryId">
+            <select class="input" [formField]="form.categoryId">
+              <option value="">Choose a category</option>
+              @if (categories.hasValue()) {
+                @for (category of categories.value(); track category.id) {
+                  <option [value]="category.id">{{ category.name }}</option>
+                }
+              }
+            </select>
+          </app-form-field>
+          <div class="pair">
+            <app-form-field label="Price (USD)" [field]="form.price">
+              <input class="input" type="number" step="0.01" [formField]="form.price" />
+            </app-form-field>
+            <app-form-field label="Stock" [field]="form.stock">
+              <input class="input" type="number" step="1" [formField]="form.stock" />
+            </app-form-field>
+          </div>
+          <app-form-field label="Description" [field]="form.description">
+            <textarea class="input" rows="3" [formField]="form.description"></textarea>
+          </app-form-field>
+          <app-form-field
+            label="Picture link"
+            hint="Starts with / or https://. Leave it empty for no picture."
+            [field]="form.imageUrl"
+          >
+            <input class="input" [formField]="form.imageUrl" />
+          </app-form-field>
+          <label class="check">
+            <input type="checkbox" [formField]="form.active" />
+            Show this product in the shop
+          </label>
+
+          @for (error of form().errors(); track error) {
+            <p class="note error" role="alert">{{ error.message }}</p>
+          }
+          <div class="row left">
+            <button class="btn" [disabled]="form().submitting()">Save product</button>
+            <a class="btn second" routerLink="/admin/products">Cancel</a>
+          </div>
+        </form>
+
+        <div class="preview">
+          <b class="muted">Picture in the shop</b>
+          <app-product-picture [url]="form.imageUrl().valid() ? form.imageUrl().value() : null" />
+        </div>
+      </div>
+    </app-async-state>
+  }
+</main>

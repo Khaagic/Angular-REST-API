@@ -1,0 +1,21 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.customer {
+  overflow-wrap: anywhere;
+}
+.details td {
+  background: var(--soft);
+  padding-block: 20px;
+}
+
+@container (max-width: 900px) {
+  .table .details {
+    background: var(--soft);
+  }
+  .details td {
+    flex: 1;
+  }
+}

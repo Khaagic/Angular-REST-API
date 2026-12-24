@@ -1,0 +1,15 @@
+@if (error()) {
+  <div class="panel empty" role="alert">
+    <p>{{ message() }}</p>
+    <button class="btn second" type="button" (click)="retry.emit()">Try again</button>
+  </div>
+} @else if (loading()) {
+  <div [class]="look()" role="status">
+    <span class="sr-only">Loading</span>
+    @for (shape of shapeList(); track shape) {
+      <div class="shape"></div>
+    }
+  </div>
+} @else {
+  <ng-content />
+}

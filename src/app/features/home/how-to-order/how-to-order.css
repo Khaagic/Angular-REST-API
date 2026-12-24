@@ -1,0 +1,41 @@
+ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 48px;
+  list-style: none;
+  counter-reset: step;
+}
+li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  align-items: center;
+  counter-increment: step;
+}
+li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+b {
+  font-size: 19px;
+  font-weight: 600;
+}
+p {
+  grid-column: 2;
+  color: var(--muted);
+}
+
+@container (max-width: 900px) {
+  ol {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

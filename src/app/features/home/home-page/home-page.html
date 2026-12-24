@@ -1,0 +1,59 @@
+<main>
+  <app-hero />
+
+  <section class="part">
+    <h2>Shop by category</h2>
+    <app-async-state
+      look="cards"
+      [shapes]="4"
+      [loading]="categories.isLoading()"
+      [error]="categories.error()"
+      (retry)="categories.reload()"
+    >
+      <div class="categories">
+        @for (category of withProducts(); track category.id) {
+          <app-category-card
+            [category]="category"
+            appReveal="up"
+            [revealDelay]="($index % 4) * 0.08"
+          />
+        }
+      </div>
+    </app-async-state>
+  </section>
+
+  @if (newInShop().length > 0) {
+    <section class="part soft">
+      <div class="row">
+        <h2>New in the shop</h2>
+        <a class="btn second small" routerLink="/products">See all products</a>
+      </div>
+      <app-new-products [products]="newInShop()" />
+    </section>
+  }
+
+  <section class="story">
+    <div class="photo">
+      <img
+        src="images/home/krama.jpg"
+        alt="Folded krama scarves in blue and white checks"
+        width="1400"
+        height="1050"
+        loading="lazy"
+      />
+    </div>
+    <div class="text">
+      <h2>The krama, one scarf for everything</h2>
+      <p>
+        Cambodians wear this checked cotton scarf in the sun, carry things in it and wrap a baby in
+        it. Ours comes in classic blue.
+      </p>
+      <a class="btn" routerLink="/products" [queryParams]="{ search: 'krama' }">See the krama</a>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>How to order</h2>
+    <app-how-to-order />
+  </section>
+</main>

@@ -1,0 +1,210 @@
+<section class="hero" [class.night]="night()" appPauseOffScreen (pointermove)="moveSky($event)">
+  <div class="controls">
+    <button type="button" (click)="night.set(!night())">
+      {{ night() ? 'Go to day' : 'Go to night' }}
+    </button>
+    <button type="button" (click)="motion.toggle()">
+      {{ motion.stopped() ? 'Move' : 'Stop moving' }}
+    </button>
+  </div>
+
+  <div class="text">
+    <h1 appWordTitle="Good things from the Cambodian market"></h1>
+    <p appReveal="up" [revealDelay]="0.55">
+      Bowls, scarves, pepper and baskets, brought to your door. Pay in cash when they arrive.
+    </p>
+    <a class="btn" routerLink="/products" appReveal="up" [revealDelay]="0.7">See all products</a>
+  </div>
+
+  <div class="sky"></div>
+  <div class="sky at-night"></div>
+
+  <!-- --x, --y, --w and --h are the place and the size of a part. The whole scene is 1280 wide and 580 high. -->
+  <div class="scene">
+    <div class="all at-night" aria-hidden="true">
+      <img
+        class="part stars"
+        style="--x: 0; --y: -130; --w: 1280; --h: 420"
+        src="images/scene/stars-a.svg"
+        alt=""
+      />
+      <img
+        class="part stars b"
+        style="--x: 0; --y: -130; --w: 1280; --h: 420"
+        src="images/scene/stars-b.svg"
+        alt=""
+      />
+      <img
+        class="part stars c"
+        style="--x: 0; --y: -130; --w: 1280; --h: 420"
+        src="images/scene/stars-c.svg"
+        alt=""
+      />
+    </div>
+
+    <div class="all moves" #sun aria-hidden="true">
+      <div class="all at-day">
+        <img
+          class="part rays"
+          style="--x: 427; --y: 32; --w: 236; --h: 236"
+          src="images/scene/sun-rays.svg"
+          alt=""
+        />
+        <img
+          class="part"
+          style="--x: 477; --y: 82; --w: 136; --h: 136"
+          src="images/scene/sun.svg"
+          alt=""
+        />
+      </div>
+      <img
+        class="part at-night"
+        style="--x: 489; --y: 94; --w: 112; --h: 112"
+        src="images/scene/moon.svg"
+        alt=""
+      />
+    </div>
+
+    <div class="all moves" #clouds aria-hidden="true">
+      <img
+        class="part cloud"
+        style="--x: 0; --y: 18; --w: 150; --h: 84; --rest: 800px; animation-delay: -12s"
+        src="images/scene/cloud.svg"
+        alt=""
+      />
+      <img
+        class="part cloud"
+        style="--x: 0; --y: 121; --w: 105; --h: 59; --rest: 1430px; animation-delay: -48s"
+        src="images/scene/cloud.svg"
+        alt=""
+      />
+      <img
+        class="part cloud"
+        style="--x: 0; --y: -24; --w: 120; --h: 67; --rest: 450px; animation-delay: -72s"
+        src="images/scene/cloud.svg"
+        alt=""
+      />
+      <div class="part bird" style="--x: 0; --y: 98; --w: 48; --h: 24; animation-delay: -7s">
+        <img class="wings" src="images/scene/bird.svg" alt="" />
+      </div>
+      <div class="part bird" style="--x: 0; --y: 128; --w: 48; --h: 24; animation-delay: -8.4s">
+        <img class="wings" src="images/scene/bird.svg" alt="" />
+      </div>
+      <div class="part bird" style="--x: 0; --y: 74; --w: 48; --h: 24; animation-delay: -9.4s">
+        <img class="wings" src="images/scene/bird.svg" alt="" />
+      </div>
+    </div>
+
+    <img
+      class="part land-day"
+      style="--x: 0; --y: 250; --w: 1280; --h: 340"
+      src="images/scene/land-day.svg"
+      alt=""
+    />
+    <img
+      class="part at-night"
+      style="--x: 0; --y: 250; --w: 1280; --h: 340"
+      src="images/scene/land-night.svg"
+      alt=""
+    />
+    <img
+      class="part palm"
+      style="--x: 556; --y: 240; --w: 112; --h: 240; animation-delay: -1s"
+      src="images/scene/palm.svg"
+      alt=""
+    />
+    <img
+      class="part palm"
+      style="--x: 1151.5; --y: 81; --w: 189; --h: 405; animation-delay: -3s"
+      src="images/scene/palm.svg"
+      alt=""
+    />
+
+    <img
+      class="part"
+      style="--x: 600; --y: 60; --w: 680; --h: 420"
+      src="images/scene/stall.svg"
+      alt=""
+    />
+    <img
+      class="part lamps"
+      style="--x: 600; --y: 60; --w: 680; --h: 280"
+      src="images/scene/bulbs-a.svg"
+      alt=""
+    />
+    <img
+      class="part lamps b"
+      style="--x: 600; --y: 60; --w: 680; --h: 280"
+      src="images/scene/bulbs-b.svg"
+      alt=""
+    />
+
+    @for (place of shelf(); track place.product.id) {
+      <a
+        class="part product"
+        style="--w: 165; --h: 136"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [style.--i]="$index"
+        [routerLink]="['/products', place.product.id]"
+        [attr.aria-label]="place.product.name + ', ' + (place.product.price | currency)"
+      >
+        <span class="picture"
+          ><img [src]="place.product.imageUrl || 'images/products/no-picture.svg'" alt=""
+        /></span>
+        <span class="price-tag">{{ place.product.price | currency }}</span>
+      </a>
+    }
+
+    <div class="all seller" aria-hidden="true">
+      <img
+        class="part"
+        style="--x: 1166; --y: 314; --w: 110; --h: 190"
+        src="images/scene/seller.svg"
+        alt=""
+      />
+      <img
+        class="part eyes"
+        style="--x: 1205.4; --y: 346.4; --w: 21.2; --h: 5.2"
+        src="images/scene/seller-eyes.svg"
+        alt=""
+      />
+      <img
+        class="part arm"
+        style="--x: 1230; --y: 326; --w: 36; --h: 64"
+        src="images/scene/seller-arm.svg"
+        alt=""
+      />
+    </div>
+    <div
+      class="part hello"
+      style="--x: 1098; --y: 240; --w: 126; --h: 88"
+      lang="km"
+      aria-hidden="true"
+    >
+      <img src="images/scene/bubble.svg" alt="" />
+      <span>សួស្តី!</span>
+    </div>
+
+    <img
+      class="part tail"
+      style="--x: 640; --y: 458; --w: 30; --h: 36"
+      src="images/scene/cat-tail.svg"
+      alt=""
+    />
+    <img
+      class="part"
+      style="--x: 596; --y: 424; --w: 50; --h: 74"
+      src="images/scene/cat.svg"
+      alt=""
+    />
+    <img
+      class="part eyes"
+      style="--x: 610.2; --y: 445.2; --w: 20.6; --h: 5.6"
+      src="images/scene/cat-eyes.svg"
+      alt=""
+    />
+
+    <app-remork aria-hidden="true" />
+  </div>
+</section>

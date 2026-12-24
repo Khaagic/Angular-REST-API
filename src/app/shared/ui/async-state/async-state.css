@@ -1,0 +1,37 @@
+:host {
+  display: block;
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+}
+.rows .shape {
+  height: 72px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 24px;
+}
+.cards .shape {
+  aspect-ratio: 1;
+}
+
+.shape {
+  border-radius: var(--radius-picture);
+  background: var(--border);
+  animation: breathe 1.2s var(--ease-both) infinite alternate;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@container (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+}

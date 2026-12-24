@@ -1,0 +1,38 @@
+<header>
+  <nav aria-label="Shop">
+    <a class="link logo" routerLink="/"
+      ><img src="favicon.svg" alt="" width="28" height="28" />Mini Shop</a
+    >
+    <a
+      class="link products"
+      routerLink="/products"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      >Products</a
+    >
+    @if (auth.isCustomer()) {
+      <a class="link" routerLink="/orders" routerLinkActive="active" ariaCurrentWhenActive="page"
+        >My orders</a
+      >
+    }
+    @if (auth.isAdmin()) {
+      <a class="link" routerLink="/admin/products">Admin pages</a>
+    }
+
+    <span class="space"></span>
+
+    <a class="link cart" routerLink="/cart">
+      Cart
+      <span class="count" #count data-cart-count
+        >{{ cart.count() }}<span class="sr-only"> products</span></span
+      >
+    </a>
+    @if (auth.user(); as user) {
+      <button class="link" type="button" (click)="logout()">
+        <span class="name">{{ user.name }}</span>Log out
+      </button>
+    } @else {
+      <a class="link" routerLink="/login">Log in</a>
+    }
+  </nav>
+</header>

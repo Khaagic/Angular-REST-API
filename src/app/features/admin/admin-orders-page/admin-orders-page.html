@@ -1,0 +1,125 @@
+<main class="page">
+  <h1>Orders</h1>
+
+  <div class="chips" role="group" aria-label="Status">
+    @for (filter of filters; track filter.name) {
+      <button
+        type="button"
+        [attr.aria-pressed]="filter.status === status()"
+        (click)="show({ status: filter.status ?? null })"
+      >
+        {{ filter.name }}
+      </button>
+    }
+  </div>
+
+  <app-async-state
+    [shapes]="6"
+    [loading]="!result()"
+    [error]="orders.error()"
+    (retry)="orders.reload()"
+  >
+    @if (result(); as result) {
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Date</th>
+            <th class="number">Total</th>
+            <th>Status</th>
+            <th>Next step</th>
+            <th><span class="sr-only">Details</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of result.items; track order.id) {
+            <tr>
+              <td>
+                <b>{{ order.id }}</b>
+              </td>
+              <td class="customer">{{ order.customerName }}</td>
+              <td class="muted">{{ order.phone }}</td>
+              <td class="muted">{{ order.createdAt | date: 'd MMM y' }}</td>
+              <td class="number">
+                <b>{{ order.total | currency }}</b>
+              </td>
+              <td><app-status-badge [status]="order.status" /></td>
+              <td>
+                <div class="actions">
+                  @if (nextStep[order.status]; as next) {
+                    <button
+                      class="btn small"
+                      type="button"
+                      [disabled]="busyId() === order.id"
+                      (click)="change(order, next.status)"
+                    >
+                      {{ next.button }}
+                    </button>
+                  }
+                  @if (canCancel.includes(order.status)) {
+                    <button
+                      class="btn danger small"
+                      type="button"
+                      [disabled]="busyId() === order.id"
+                      (click)="askCancel(order)"
+                    >
+                      Cancel
+                    </button>
+                  }
+                </div>
+              </td>
+              <td class="number">
+                <button
+                  class="btn second small"
+                  type="button"
+                  [attr.aria-expanded]="openId() === order.id"
+                  [attr.aria-label]="'Details of order ' + order.id"
+                  (click)="openId.set(openId() === order.id ? null : order.id)"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+            @if (openId() === order.id) {
+              <tr class="details">
+                <td colspan="8">
+                  <div class="columns">
+                    <app-order-lines [order]="order" />
+                    <div>
+                      <b>Deliver to</b>
+                      <p class="pre-line">
+                        {{ order.customerName }}<br />{{ order.phone }}<br />{{ order.address }}
+                      </p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @empty {
+            <tr>
+              <td colspan="8" class="muted">No orders with this status.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </app-async-state>
+
+  @if (result(); as result) {
+    <app-pagination
+      [page]="page()"
+      [totalPages]="result.totalPages"
+      (pageChange)="show({ page: $event })"
+    />
+  }
+
+  <app-confirm-dialog
+    [title]="cancelTitle()"
+    text="You can't undo this. The products go back to the stock."
+    yesText="Cancel the order"
+    noText="Keep the order"
+    (confirmed)="cancel()"
+  />
+</main>

@@ -1,0 +1,33 @@
+<section>
+  <div class="picture">
+    <img
+      src="images/home/table.jpg"
+      alt="A table with a krama, a clay teapot, Kampot pepper, palm sugar, a rattan basket and rice"
+      width="2000"
+      height="1000"
+      fetchpriority="high"
+    />
+    <video
+      #video
+      [class.ready]="playing()"
+      (playing)="playing.set(true)"
+      loop
+      playsinline
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source src="images/home/table.webm" type="video/webm" />
+      <source src="images/home/table.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <div class="text">
+    <h1 appWordTitle="Good things made in Cambodia"></h1>
+    <p>Woven baskets, clay, cloth, Kampot pepper and palm sugar, delivered to your door.</p>
+    <a class="btn" routerLink="/products">See products</a>
+  </div>
+
+  <button class="pause" type="button" (click)="motion.toggle()">
+    {{ motion.stopped() ? 'Play movement' : 'Stop movement' }}
+  </button>
+</section>

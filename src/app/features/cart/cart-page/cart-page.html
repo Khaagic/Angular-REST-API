@@ -1,0 +1,43 @@
+<main class="page">
+  <h1>Your cart</h1>
+
+  @if (cart.lines().length === 0) {
+    <div class="panel empty">
+      <h2>Your cart is empty</h2>
+      <p class="muted">Add a product to start.</p>
+      <a class="btn" routerLink="/products">See products</a>
+    </div>
+  } @else {
+    <app-async-state
+      [loading]="details.loading()"
+      [error]="details.error()"
+      (retry)="details.reload()"
+    >
+      <div class="columns wide-left">
+        <div>
+          @for (item of details.items(); track item.productId) {
+            <app-cart-item [item]="item" />
+          }
+        </div>
+        <div class="panel">
+          <h2>Order summary</h2>
+          <div class="line">
+            <span>{{ cart.count() }} {{ cart.count() === 1 ? 'item' : 'items' }}</span>
+            <span>{{ details.total() | currency }}</span>
+          </div>
+          <hr />
+          <div class="line total">
+            <span>Total</span>
+            <span>{{ details.total() | currency }}</span>
+          </div>
+          <small class="muted">Pay in cash when your order arrives.</small>
+          @if (details.ready()) {
+            <a class="btn full" routerLink="/checkout">Go to checkout</a>
+          } @else {
+            <p class="note">Remove the products that you can't buy, then go to checkout.</p>
+          }
+        </div>
+      </div>
+    </app-async-state>
+  }
+</main>

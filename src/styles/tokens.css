@@ -1,0 +1,33 @@
+/* Colors and sizes from the design. Change a color here and the whole shop changes. */
+:root {
+  color-scheme: light;
+
+  --bg: #fff;
+  --surface: #fff;
+  /* A quiet background for some parts */
+  --soft: #f1f3f1;
+  --border: #d9e0da;
+  --field-border: #84938a;
+  --text: #1c2b24;
+  --muted: #56665d;
+
+  --primary: #1f5b45;
+  --primary-dark: #153f30;
+  --primary-soft: #e2eee7;
+  --focus: #2a62b5;
+
+  --warning: #7a4b00;
+  --warning-soft: #fdf1d3;
+  --info: #24497f;
+  --info-soft: #e3e9f2;
+  --danger: #b42318;
+  --danger-soft: #fcebe9;
+
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-picture: 4px;
+
+  /* Starts fast and stops slowly. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-both: cubic-bezier(0.37, 0, 0.63, 1);
+}

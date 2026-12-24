@@ -1,0 +1,43 @@
+ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  list-style: none;
+}
+li {
+  position: relative;
+  padding-top: 16px;
+  color: var(--muted);
+}
+/* The gray line, and the green line that grows over it. */
+li::before,
+.done::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--border);
+}
+.done::after {
+  background: var(--primary);
+  transform-origin: 0 50%;
+  animation: grow-line 0.45s var(--ease-both) calc(var(--i) * 0.4s + 0.3s) backwards;
+}
+.done {
+  color: var(--text);
+  font-weight: 600;
+}
+@keyframes grow-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@container (max-width: 480px) {
+  ol {
+    font-size: 13px;
+  }
+  span {
+    display: none;
+  }
+}

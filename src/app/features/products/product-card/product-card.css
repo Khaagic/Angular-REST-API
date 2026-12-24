@@ -1,0 +1,32 @@
+:host {
+  display: grid;
+}
+article {
+  display: grid;
+  gap: 10px;
+  grid-template-rows: auto 1fr auto;
+}
+h3 a {
+  text-decoration: none;
+}
+h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.picture {
+  display: block;
+  border-radius: var(--radius-picture);
+  overflow: hidden;
+}
+.picture.faded {
+  opacity: 0.5;
+}
+app-product-picture {
+  transition: transform 0.9s var(--ease-out);
+}
+article:hover app-product-picture {
+  transform: scale(1.03);
+}
+.row {
+  min-height: 40px;
+}

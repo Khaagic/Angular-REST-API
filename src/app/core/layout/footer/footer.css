@@ -1,0 +1,40 @@
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  align-items: start;
+  justify-content: space-between;
+  padding: 48px max(80px, calc((100cqw - 1240px) / 2));
+  background: var(--primary-dark);
+  color: #fff;
+}
+b {
+  font-size: 20px;
+  font-weight: 600;
+}
+p {
+  max-width: 36ch;
+  margin-top: 6px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+}
+.link,
+.link:hover {
+  color: #fff;
+}
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline-color: #fff;
+}
+
+@container (max-width: 900px) {
+  footer {
+    padding: 32px 16px;
+  }
+}

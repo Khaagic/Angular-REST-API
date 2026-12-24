@@ -1,0 +1,28 @@
+span {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.PENDING {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.CONFIRMED {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.SHIPPED {
+  background: var(--info-soft);
+  color: var(--info);
+}
+.DELIVERED {
+  background: var(--primary);
+  color: #fff;
+}
+.CANCELLED {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

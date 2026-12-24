@@ -1,0 +1,16 @@
+app-product-picture {
+  width: 56px;
+}
+.name {
+  overflow-wrap: anywhere;
+}
+.zero {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+@container (max-width: 900px) {
+  .name {
+    flex: 1 0 60%;
+  }
+}

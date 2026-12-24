@@ -1,0 +1,75 @@
+<main class="page">
+  <h1>Checkout</h1>
+
+  @if (cart.lines().length === 0) {
+    <div class="panel empty">
+      <h2>Your cart is empty</h2>
+      <p class="muted">Add a product before checkout.</p>
+      <a class="btn" routerLink="/products">See products</a>
+    </div>
+  } @else {
+    <app-async-state
+      [loading]="details.loading()"
+      [error]="details.error()"
+      (retry)="details.reload()"
+    >
+      <form class="columns" [formRoot]="form">
+        <div class="panel">
+          <h2>Delivery</h2>
+          <app-form-field label="Phone number" [field]="form.phone">
+            <input class="input" type="tel" autocomplete="tel" [formField]="form.phone" />
+          </app-form-field>
+          <app-form-field label="Address" [field]="form.address">
+            <textarea
+              class="input"
+              rows="3"
+              autocomplete="street-address"
+              [formField]="form.address"
+            ></textarea>
+          </app-form-field>
+          <hr />
+          <h2>Payment</h2>
+          <div class="cash">
+            <b>Cash on delivery</b>
+            <p>Pay the driver when your order arrives.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Order summary</h2>
+          @for (item of details.items(); track item.productId) {
+            <div class="line">
+              <span>{{ item.product?.name ?? 'Not sold any more' }} × {{ item.quantity }}</span>
+              <span>{{ (item.product?.price ?? 0) * item.quantity | currency }}</span>
+            </div>
+          }
+          <hr />
+          <div class="line total">
+            <span>Total</span>
+            <span>{{ details.total() | currency }}</span>
+          </div>
+
+          @if (!details.ready()) {
+            <p class="note error">
+              You can't buy one of these products now. <a routerLink="/cart">Open your cart</a>
+            </p>
+          } @else if (details.wasLowered()) {
+            <p class="note">
+              There is less stock now, so we changed a number.
+              <a routerLink="/cart">Check your cart</a>
+            </p>
+          }
+          @for (error of form().errors(); track error) {
+            <p class="note error" role="alert">
+              {{ error.message }} <a routerLink="/cart">Open your cart</a>
+            </p>
+          }
+
+          <button class="btn full" [disabled]="form().submitting() || !details.ready()">
+            {{ form().submitting() ? 'Sending…' : 'Place order' }}
+          </button>
+        </div>
+      </form>
+    </app-async-state>
+  }
+</main>

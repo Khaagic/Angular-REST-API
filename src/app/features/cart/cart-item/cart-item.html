@@ -1,0 +1,38 @@
+@if (item().product; as product) {
+  <app-product-picture [url]="product.imageUrl" />
+  <div class="name">
+    <b
+      ><a [routerLink]="['/products', product.id]">{{ product.name }}</a></b
+    >
+    <small class="muted">{{ product.price | currency }} each</small>
+    @if (product.stock === 0) {
+      <small class="sold-out">Sold out. Remove it to continue.</small>
+    } @else if (item().lowered) {
+      <small class="lowered">Only {{ product.stock }} left, so we changed the number.</small>
+    }
+  </div>
+  @if (product.stock > 0) {
+    <app-quantity-input
+      [value]="item().quantity"
+      (valueChange)="cart.setQuantity(product.id, $event)"
+      [max]="product.stock"
+      [label]="product.name"
+    />
+    <span class="sum">{{ product.price * item().quantity | currency }}</span>
+  }
+  <button
+    class="link remove"
+    type="button"
+    (click)="cart.remove(product.id)"
+    [attr.aria-label]="'Remove ' + product.name"
+  >
+    Remove
+  </button>
+} @else {
+  <app-product-picture [url]="null" />
+  <div class="name">
+    <b>This product is not sold any more</b>
+    <small class="sold-out">Remove it to continue.</small>
+  </div>
+  <button class="link remove" type="button" (click)="cart.remove(item().productId)">Remove</button>
+}

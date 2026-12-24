@@ -1,0 +1,44 @@
+<main class="page">
+  <div><a class="link" routerLink="/orders">← Back to my orders</a></div>
+
+  @if (notFound()) {
+    <div class="panel empty">
+      <h1>This order does not exist.</h1>
+      <a class="btn" routerLink="/orders">See my orders</a>
+    </div>
+  } @else {
+    <app-async-state [loading]="order.isLoading()" [error]="order.error()" (retry)="order.reload()">
+      @if (order.hasValue()) {
+        @let details = order.value();
+        <div class="order">
+          <div>
+            <div class="row left">
+              <h1>Order {{ details.id }}</h1>
+              <app-status-badge [status]="details.status" />
+            </div>
+            <p class="muted">Ordered on {{ details.createdAt | date: 'd MMM y' }}</p>
+          </div>
+
+          @if (details.status !== 'CANCELLED') {
+            <app-order-progress class="panel" [status]="details.status" />
+          }
+
+          <div class="columns wide-left">
+            <div class="panel">
+              <h2>Products</h2>
+              <app-order-lines [order]="details" />
+            </div>
+            <div class="panel">
+              <h2>Delivery</h2>
+              <p class="pre-line">
+                {{ details.customerName }}<br />{{ details.phone }}<br />{{ details.address }}
+              </p>
+              <hr />
+              <p>Cash on delivery</p>
+            </div>
+          </div>
+        </div>
+      }
+    </app-async-state>
+  }
+</main>

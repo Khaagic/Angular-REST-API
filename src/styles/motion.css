@@ -1,0 +1,83 @@
+/* Movement for the whole app.
+   Rule: move only transform and opacity. The browser can do this without painting again, so it stays smooth. */
+
+/* A page opens softly: each part moves up a little, one after the other. */
+.page > * {
+  animation: move-up 1s var(--ease-out) backwards;
+}
+.page > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.page > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.page > :nth-child(n + 4) {
+  animation-delay: 0.24s;
+}
+
+/* The Reveal directive adds .reveal (hidden), then .shown when the person scrolls to it. */
+.reveal.up {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal.up.shown {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease var(--delay, 0s),
+    transform 1.3s var(--ease-out) var(--delay, 0s);
+}
+
+@keyframes move-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* From one page to the next. The picture you click grows into the product page. */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.no-page-movement::view-transition-group(*),
+.no-page-movement::view-transition-old(*),
+.no-page-movement::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* FlyToCart puts its moving picture directly in <body>. */
+.flying {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* The "Stop movement" button */
+.still *,
+.still *::before,
+.still *::after {
+  animation-play-state: paused !important;
+}
+.still .page > * {
+  animation: none !important;
+}
+/* A moving part that is not on the screen */
+.off-screen * {
+  animation-play-state: paused !important;
+}
+
+/* The computer asks for less movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
