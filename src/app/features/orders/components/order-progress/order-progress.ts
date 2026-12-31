@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { ORDER_STATUS_NAMES, ORDER_STEPS, OrderStatus } from '../order';
+import { ORDER_STATUS_NAMES, ORDER_STEPS, OrderStatus } from '../../order';
 
 /** The 4 steps of an order. */
 @Component({

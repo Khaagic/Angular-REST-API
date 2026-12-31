@@ -1,11 +1,11 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AsyncState } from '../../../shared/ui/async-state/async-state';
-import { StatusBadge } from '../../../shared/ui/status-badge/status-badge';
-import { OrderApi } from '../order-api';
-import { OrderLines } from '../order-lines/order-lines';
-import { OrderProgress } from '../order-progress/order-progress';
+import { AsyncState } from '../../../../shared/ui/async-state/async-state';
+import { StatusBadge } from '../../../../shared/ui/status-badge/status-badge';
+import { OrderApi } from '../../order-api';
+import { OrderLines } from '../../components/order-lines/order-lines';
+import { OrderProgress } from '../../components/order-progress/order-progress';
 
 @Component({
   selector: 'app-order-detail-page',

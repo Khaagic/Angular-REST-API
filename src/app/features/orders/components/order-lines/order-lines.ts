@@ -1,6 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { Order } from '../order';
+import { Order } from '../../order';
 
 /** The products of one order and the total. The customer and the admin both see it. */
 @Component({

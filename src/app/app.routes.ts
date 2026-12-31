@@ -67,14 +67,14 @@ export const routes: Routes = [
         title: 'My orders | Mini Shop',
         canActivate: [customerGuard],
         loadComponent: () =>
-          import('./features/orders/orders-page/orders-page').then((m) => m.OrdersPage),
+          import('./features/orders/pages/orders-page/orders-page').then((m) => m.OrdersPage),
       },
       {
         path: 'orders/:id',
         title: 'Order | Mini Shop',
         canActivate: [customerGuard],
         loadComponent: () =>
-          import('./features/orders/order-detail-page/order-detail-page').then(
+          import('./features/orders/pages/order-detail-page/order-detail-page').then(
             (m) => m.OrderDetailPage,
           ),
       },
