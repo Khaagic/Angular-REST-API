@@ -13,14 +13,14 @@ import {
 } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ToastStore } from '../../../core/toast/toast-store';
-import { backendErrors, focusFirstError } from '../../../shared/forms/form-errors';
-import { AsyncState } from '../../../shared/ui/async-state/async-state';
-import { FormField } from '../../../shared/ui/form-field/form-field';
-import { Product } from '../../products/product';
-import { ProductApi } from '../../products/product-api';
-import { ProductPicture } from '../../products/components/product-picture/product-picture';
-import { AdminApi } from '../admin-api';
+import { ToastStore } from '../../../../core/toast/toast-store';
+import { backendErrors, focusFirstError } from '../../../../shared/forms/form-errors';
+import { AsyncState } from '../../../../shared/ui/async-state/async-state';
+import { FormField } from '../../../../shared/ui/form-field/form-field';
+import { Product } from '../../../products/product';
+import { ProductApi } from '../../../products/product-api';
+import { ProductPicture } from '../../../products/components/product-picture/product-picture';
+import { AdminApi } from '../../admin-api';
 
 /** What the form holds. A select always gives text, so categoryId is text here. */
 function toFormValue(product?: Product) {

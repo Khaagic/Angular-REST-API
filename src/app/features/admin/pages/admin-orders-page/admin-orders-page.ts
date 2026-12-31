@@ -2,17 +2,17 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { toApiError } from '../../../core/api/api-error';
-import { keepLast } from '../../../core/api/keep-last';
-import { toPageNumber } from '../../../core/api/page';
-import { ToastStore } from '../../../core/toast/toast-store';
-import { AsyncState } from '../../../shared/ui/async-state/async-state';
-import { ConfirmDialog } from '../../../shared/ui/confirm-dialog/confirm-dialog';
-import { Pagination } from '../../../shared/ui/pagination/pagination';
-import { StatusBadge } from '../../../shared/ui/status-badge/status-badge';
-import { ORDER_STATUS_NAMES, Order, OrderStatus } from '../../orders/order';
-import { OrderLines } from '../../orders/components/order-lines/order-lines';
-import { AdminApi } from '../admin-api';
+import { toApiError } from '../../../../core/api/api-error';
+import { keepLast } from '../../../../core/api/keep-last';
+import { toPageNumber } from '../../../../core/api/page';
+import { ToastStore } from '../../../../core/toast/toast-store';
+import { AsyncState } from '../../../../shared/ui/async-state/async-state';
+import { ConfirmDialog } from '../../../../shared/ui/confirm-dialog/confirm-dialog';
+import { Pagination } from '../../../../shared/ui/pagination/pagination';
+import { StatusBadge } from '../../../../shared/ui/status-badge/status-badge';
+import { ORDER_STATUS_NAMES, Order, OrderStatus } from '../../../orders/order';
+import { OrderLines } from '../../../orders/components/order-lines/order-lines';
+import { AdminApi } from '../../admin-api';
 
 /** The button for the next step of an order. */
 const NEXT_STEP: Partial<Record<OrderStatus, { status: OrderStatus; button: string }>> = {

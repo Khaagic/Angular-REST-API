@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { AdminCategoriesPage } from './admin-categories-page/admin-categories-page';
-import { AdminLayout } from './admin-layout/admin-layout';
-import { AdminOrdersPage } from './admin-orders-page/admin-orders-page';
-import { AdminProductsPage } from './admin-products-page/admin-products-page';
-import { ProductFormPage } from './product-form-page/product-form-page';
+import { AdminCategoriesPage } from './pages/admin-categories-page/admin-categories-page';
+import { AdminLayout } from './layout/admin-layout/admin-layout';
+import { AdminOrdersPage } from './pages/admin-orders-page/admin-orders-page';
+import { AdminProductsPage } from './pages/admin-products-page/admin-products-page';
+import { ProductFormPage } from './pages/product-form-page/product-form-page';
 
 /** The browser downloads this part only when an admin opens it. */
 export const adminRoutes: Routes = [

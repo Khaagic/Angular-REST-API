@@ -8,14 +8,14 @@ import {
   required,
 } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
-import { keepLast } from '../../../core/api/keep-last';
-import { ToastStore } from '../../../core/toast/toast-store';
-import { backendErrors, focusFirstError } from '../../../shared/forms/form-errors';
-import { AsyncState } from '../../../shared/ui/async-state/async-state';
-import { FormField } from '../../../shared/ui/form-field/form-field';
-import { Category } from '../../products/product';
-import { ProductApi } from '../../products/product-api';
-import { AdminApi } from '../admin-api';
+import { keepLast } from '../../../../core/api/keep-last';
+import { ToastStore } from '../../../../core/toast/toast-store';
+import { backendErrors, focusFirstError } from '../../../../shared/forms/form-errors';
+import { AsyncState } from '../../../../shared/ui/async-state/async-state';
+import { FormField } from '../../../../shared/ui/form-field/form-field';
+import { Category } from '../../../products/product';
+import { ProductApi } from '../../../products/product-api';
+import { AdminApi } from '../../admin-api';
 
 @Component({
   selector: 'app-admin-categories-page',

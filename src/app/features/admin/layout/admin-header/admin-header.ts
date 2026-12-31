@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { toApiError } from '../../../core/api/api-error';
-import { AuthStore } from '../../../core/auth/auth-store';
-import { ToastStore } from '../../../core/toast/toast-store';
+import { toApiError } from '../../../../core/api/api-error';
+import { AuthStore } from '../../../../core/auth/auth-store';
+import { ToastStore } from '../../../../core/toast/toast-store';
 
 @Component({
   selector: 'app-admin-header',

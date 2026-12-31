@@ -1,8 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Category } from '../../products/product';
-import { ProductApi } from '../../products/product-api';
-import { ProductPicture } from '../../products/components/product-picture/product-picture';
+import { Category } from '../../../products/product';
+import { ProductApi } from '../../../products/product-api';
+import { ProductPicture } from '../../../products/components/product-picture/product-picture';
 
 /** A category has no picture of its own, so the card shows the newest product in it. */
 @Component({

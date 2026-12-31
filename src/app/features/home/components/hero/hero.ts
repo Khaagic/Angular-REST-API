@@ -1,7 +1,7 @@
 import { Component, ElementRef, effect, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MotionStore } from '../../../core/motion/motion-store';
-import { WordTitle } from '../../../shared/motion/word-title';
+import { MotionStore } from '../../../../core/motion/motion-store';
+import { WordTitle } from '../../../../shared/motion/word-title';
 
 /**
  * The first thing people see: the products on a table, with palm shadows that move slowly.

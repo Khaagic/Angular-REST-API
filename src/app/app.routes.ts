@@ -18,7 +18,8 @@ export const routes: Routes = [
       {
         path: '',
         title: 'Mini Shop',
-        loadComponent: () => import('./features/home/home-page/home-page').then((m) => m.HomePage),
+        loadComponent: () =>
+          import('./features/home/pages/home-page/home-page').then((m) => m.HomePage),
       },
       {
         path: 'products',
@@ -39,7 +40,8 @@ export const routes: Routes = [
       {
         path: 'cart',
         title: 'Your cart | Mini Shop',
-        loadComponent: () => import('./features/cart/cart-page/cart-page').then((m) => m.CartPage),
+        loadComponent: () =>
+          import('./features/cart/pages/cart-page/cart-page').then((m) => m.CartPage),
       },
       {
         path: 'login',

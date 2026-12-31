@@ -1,12 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Reveal } from '../../../shared/motion/reveal';
-import { AsyncState } from '../../../shared/ui/async-state/async-state';
-import { ProductApi } from '../../products/product-api';
-import { CategoryCard } from '../category-card/category-card';
-import { Hero } from '../hero/hero';
-import { HowToOrder } from '../how-to-order/how-to-order';
-import { NewProducts } from '../new-products/new-products';
+import { Reveal } from '../../../../shared/motion/reveal';
+import { AsyncState } from '../../../../shared/ui/async-state/async-state';
+import { ProductApi } from '../../../products/product-api';
+import { CategoryCard } from '../../components/category-card/category-card';
+import { Hero } from '../../components/hero/hero';
+import { HowToOrder } from '../../components/how-to-order/how-to-order';
+import { NewProducts } from '../../components/new-products/new-products';
 
 @Component({
   selector: 'app-home-page',
