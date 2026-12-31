@@ -48,12 +48,15 @@ export class CheckoutPage {
   );
 
   private async placeOrder(): Promise<TreeValidationResult> {
+    // Only the selected products. The others stay in the cart.
+    const items = this.details
+      .selectedItems()
+      .map(({ productId, quantity }) => ({ productId, quantity }));
+
     try {
       // We send no price. The backend calculates the total.
-      const order = await firstValueFrom(
-        this.orders.create({ ...this.model(), items: this.cart.lines() }),
-      );
-      this.cart.clear();
+      const order = await firstValueFrom(this.orders.create({ ...this.model(), items }));
+      this.cart.removeAll(items.map((item) => item.productId));
       await this.router.navigate(['/orders', order.id], { replaceUrl: true });
       this.toast.show('Your order is placed');
       return undefined;

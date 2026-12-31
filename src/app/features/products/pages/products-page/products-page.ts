@@ -24,6 +24,7 @@ export class ProductsPage {
   private readonly router = inject(Router);
 
   protected readonly categories = this.api.categories();
+  
   protected readonly products = this.api.products(() => ({
     search: this.search(),
     categoryId: this.categoryId(),

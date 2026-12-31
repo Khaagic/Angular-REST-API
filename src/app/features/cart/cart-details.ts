@@ -11,6 +11,10 @@ export interface CartItem {
   quantity: number;
   /** null: the shop does not sell it any more */
   product: Product | null;
+  /** It is still sold and in stock. */
+  canBuy: boolean;
+  /** Goes to checkout. Always false when canBuy is false. */
+  selected: boolean;
   /** We made the number smaller, because there is less stock now. */
   lowered: boolean;
 }
@@ -63,26 +67,42 @@ export function cartDetails() {
   const items = computed<CartItem[]>(() => {
     if (!products.hasValue()) return [];
     const found = products.value();
-    return cart.lines().map((line) => ({
-      ...line,
-      product: found.get(line.productId) ?? null,
-      lowered: lowered().has(line.productId),
-    }));
+    return cart.lines().map((line) => {
+      const product = found.get(line.productId) ?? null;
+      const canBuy = product !== null && product.stock > 0;
+      return {
+        ...line,
+        product,
+        canBuy,
+        selected: canBuy && line.selected,
+        lowered: lowered().has(line.productId),
+      };
+    });
   });
+
+  /** Only these go to checkout. */
+  const selectedItems = computed(() => items().filter((item) => item.selected));
+  const buyableItems = computed(() => items().filter((item) => item.canBuy));
 
   return {
     items,
-    /** Only the products that the person can buy now */
+    selectedItems,
+    buyableItems,
+    /** For the "Select all" checkbox */
+    allSelected: computed(
+      () => buyableItems().length > 0 && selectedItems().length === buyableItems().length,
+    ),
+    selectAll: (selected: boolean) =>
+      cart.select(
+        buyableItems().map((item) => item.productId),
+        selected,
+      ),
+    /** How many pieces are selected */
+    count: computed(() => selectedItems().reduce((sum, item) => sum + item.quantity, 0)),
     total: computed(() =>
-      items()
-        .filter((item) => item.product && item.product.stock > 0)
-        .reduce((sum, item) => sum + item.product!.price * item.quantity, 0),
+      selectedItems().reduce((sum, item) => sum + (item.product?.price ?? 0) * item.quantity, 0),
     ),
-    /** Every product can be bought now. */
-    ready: computed(
-      () => items().length > 0 && items().every((item) => item.product && item.product.stock > 0),
-    ),
-    wasLowered: computed(() => lowered().size > 0),
+    wasLowered: computed(() => selectedItems().some((item) => item.lowered)),
     loading: computed(() => products.isLoading()),
     error: products.error,
     reload: () => products.reload(),

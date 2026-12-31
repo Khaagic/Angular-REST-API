@@ -193,6 +193,17 @@ app-root {
   border: 2px solid var(--danger);
 }
 
+.checkbox {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.checkbox:disabled {
+  cursor: not-allowed;
+}
+
 /* Tables. On a phone each row becomes a card. */
 .table {
   width: 100%;

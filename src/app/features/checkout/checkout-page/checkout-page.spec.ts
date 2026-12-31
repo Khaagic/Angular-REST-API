@@ -57,7 +57,7 @@ describe('CheckoutPage', () => {
     input.dispatchEvent(new Event('input'));
   }
 
-  it('sends the order without a price, then empties the cart', async () => {
+  it('sends the order without a price, then takes the products out of the cart', async () => {
     await open();
     expect(page.nativeElement.textContent).toContain('$36.00');
     await send('012 345 678', 'Street 1, Phnom Penh');
@@ -77,6 +77,19 @@ describe('CheckoutPage', () => {
     expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/orders', 1001], {
       replaceUrl: true,
     });
+  });
+
+  it('orders only the selected products and keeps the others in the cart', async () => {
+    await open();
+    cart.setQuantity(7, 1);
+    cart.select([7], false);
+    await send('012 345 678', 'Street 1, Phnom Penh');
+
+    const request = http.expectOne('/api/orders');
+    expect(request.request.body.items).toEqual([{ productId: 4, quantity: 2 }]);
+    request.flush({ id: 1001 }, { status: 201, statusText: 'Created' });
+    await update();
+    expect(cart.lines()).toEqual([{ productId: 7, quantity: 1, selected: false }]);
   });
 
   it('shows the message and keeps the cart when there is not enough stock', async () => {

@@ -41,7 +41,7 @@ public/images/   products/ and home/ (the photo and the video at the top)
 
 - `proxy.conf.json` sends `/api` to `localhost:8080`, so the login cookie works while you develop.
 - The login is in a cookie that JavaScript can't read. `core/auth/auth-store.ts` only knows who is logged in.
-- The cart is in the browser (`localStorage`). It holds only product ids and numbers. The price always comes from the API.
+- The cart is in the browser (`localStorage`). It holds only product ids, numbers and what is selected for checkout. The price always comes from the API.
 - The pictures are 3D samples, not real photos. Before you sell for real, use photos of your own products.
 - To add a product picture, put the file in `public/images/products/` and write `/images/products/name.jpg` in the admin form. A `https://` link works too. A square photo with a plain light background looks best.
 - The 8 sample pictures end with `.svg`, because the sample products in the backend use these names. Each file has a normal photo inside.

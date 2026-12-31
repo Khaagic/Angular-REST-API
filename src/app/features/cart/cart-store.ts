@@ -1,9 +1,11 @@
 import { Service, computed, signal } from '@angular/core';
 
-/** We save only the id and the number. The price always comes from the API. */
+/** We save only the id, the number and the choice. The price always comes from the API. */
 export interface CartLine {
   productId: number;
   quantity: number;
+  /** The customer wants to buy it in the next order. */
+  selected: boolean;
 }
 
 const KEY = 'mini-shop-cart';
@@ -29,11 +31,13 @@ export class CartStore {
   /** 0 removes the product. */
   setQuantity(productId: number, quantity: number) {
     const lines = this.saved();
-    const line = { productId, quantity };
+    const old = lines.find((other) => other.productId === productId);
+    // A new product starts selected. A new number does not change the choice.
+    const line = { productId, quantity, selected: old?.selected ?? true };
 
     if (quantity <= 0) {
       this.save(lines.filter((other) => other.productId !== productId));
-    } else if (lines.some((other) => other.productId === productId)) {
+    } else if (old) {
       this.save(lines.map((other) => (other.productId === productId ? line : other)));
     } else {
       this.save([...lines, line]);
@@ -44,8 +48,18 @@ export class CartStore {
     this.setQuantity(productId, 0);
   }
 
-  clear() {
-    this.save([]);
+  /** Select (true) or unselect (false) one product or many. */
+  select(productIds: number[], selected: boolean) {
+    this.save(
+      this.saved().map((line) =>
+        productIds.includes(line.productId) ? { ...line, selected } : line,
+      ),
+    );
+  }
+
+  /** After an order: only the products in the order leave the cart. */
+  removeAll(productIds: number[]) {
+    this.save(this.saved().filter((line) => !productIds.includes(line.productId)));
   }
 
   /** Also saves in the browser, so the cart stays after a refresh. */
@@ -67,7 +81,12 @@ function read(text: string | null): CartLine[] {
           Number.isInteger(line?.quantity) &&
           line.quantity > 0,
       )
-      .map(({ productId, quantity }) => ({ productId, quantity }));
+      .map(({ productId, quantity, selected }) => ({
+        productId,
+        quantity,
+        // A cart from before has no choice saved. Then the product is selected.
+        selected: selected !== false,
+      }));
   } catch {
     return [];
   }

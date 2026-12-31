@@ -1,0 +1,11 @@
+.select-all {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.select-all small {
+  margin-left: auto;
+}

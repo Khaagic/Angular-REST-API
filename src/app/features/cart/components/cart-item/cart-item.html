@@ -1,3 +1,11 @@
+<input
+  class="checkbox"
+  type="checkbox"
+  [checked]="item().selected"
+  [disabled]="!item().canBuy"
+  (change)="cart.select([item().productId], !item().selected)"
+  [attr.aria-label]="'Select ' + (item().product?.name ?? 'this product')"
+/>
 @if (item().product; as product) {
   <app-product-picture [url]="product.imageUrl" />
   <div class="name">
@@ -6,7 +14,7 @@
     >
     <small class="muted">{{ product.price | currency }} each</small>
     @if (product.stock === 0) {
-      <small class="sold-out">Sold out. Remove it to continue.</small>
+      <small class="sold-out">Sold out</small>
     } @else if (item().lowered) {
       <small class="lowered">Only {{ product.stock }} left, so we changed the number.</small>
     }
@@ -32,7 +40,6 @@
   <app-product-picture [url]="null" />
   <div class="name">
     <b>This product is not sold any more</b>
-    <small class="sold-out">Remove it to continue.</small>
   </div>
   <button class="link remove" type="button" (click)="cart.remove(item().productId)">Remove</button>
 }

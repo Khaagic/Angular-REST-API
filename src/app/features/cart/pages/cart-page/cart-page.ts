@@ -9,6 +9,7 @@ import { CartStore } from '../../cart-store';
 @Component({
   selector: 'app-cart-page',
   imports: [AsyncState, CartItemRow, CurrencyPipe, RouterLink],
+  styleUrl: './cart-page.css',
   templateUrl: './cart-page.html',
 })
 export class CartPage {

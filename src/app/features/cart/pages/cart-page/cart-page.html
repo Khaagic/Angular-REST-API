@@ -15,6 +15,20 @@
     >
       <div class="columns wide-left">
         <div>
+          <label class="select-all">
+            <input
+              class="checkbox"
+              type="checkbox"
+              [checked]="details.allSelected()"
+              [indeterminate]="details.selectedItems().length > 0 && !details.allSelected()"
+              [disabled]="details.buyableItems().length === 0"
+              (change)="details.selectAll(!details.allSelected())"
+            />
+            <span>Select all</span>
+            <small class="muted">
+              {{ details.selectedItems().length }} of {{ details.items().length }} selected
+            </small>
+          </label>
           @for (item of details.items(); track item.productId) {
             <app-cart-item [item]="item" />
           }
@@ -22,7 +36,7 @@
         <div class="panel">
           <h2>Order summary</h2>
           <div class="line">
-            <span>{{ cart.count() }} {{ cart.count() === 1 ? 'item' : 'items' }}</span>
+            <span>{{ details.count() }} {{ details.count() === 1 ? 'item' : 'items' }}</span>
             <span>{{ details.total() | currency }}</span>
           </div>
           <hr />
@@ -31,10 +45,10 @@
             <span>{{ details.total() | currency }}</span>
           </div>
           <small class="muted">Pay in cash when your order arrives.</small>
-          @if (details.ready()) {
+          @if (details.selectedItems().length > 0) {
             <a class="btn full" routerLink="/checkout">Go to checkout</a>
           } @else {
-            <p class="note">Remove the products that you can't buy, then go to checkout.</p>
+            <p class="note">Select a product to go to checkout.</p>
           }
         </div>
       </div>

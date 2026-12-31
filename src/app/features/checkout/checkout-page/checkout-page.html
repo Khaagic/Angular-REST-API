@@ -37,11 +37,16 @@
 
         <div class="panel">
           <h2>Order summary</h2>
-          @for (item of details.items(); track item.productId) {
+          @for (item of details.selectedItems(); track item.productId) {
             <div class="line">
-              <span>{{ item.product?.name ?? 'Not sold any more' }} × {{ item.quantity }}</span>
+              <span>{{ item.product?.name }} × {{ item.quantity }}</span>
               <span>{{ (item.product?.price ?? 0) * item.quantity | currency }}</span>
             </div>
+          }
+          @if (details.selectedItems().length === 0) {
+            <p class="note error">
+              No product is selected. <a routerLink="/cart">Select in your cart</a>
+            </p>
           }
           <hr />
           <div class="line total">
@@ -49,11 +54,13 @@
             <span>{{ details.total() | currency }}</span>
           </div>
 
-          @if (!details.ready()) {
-            <p class="note error">
-              You can't buy one of these products now. <a routerLink="/cart">Open your cart</a>
+          @if (details.buyableItems().length < details.items().length) {
+            <p class="note">
+              A product in your cart is sold out, so it is not in this order.
+              <a routerLink="/cart">Check your cart</a>
             </p>
-          } @else if (details.wasLowered()) {
+          }
+          @if (details.wasLowered()) {
             <p class="note">
               There is less stock now, so we changed a number.
               <a routerLink="/cart">Check your cart</a>
@@ -65,7 +72,10 @@
             </p>
           }
 
-          <button class="btn full" [disabled]="form().submitting() || !details.ready()">
+          <button
+            class="btn full"
+            [disabled]="form().submitting() || details.selectedItems().length === 0"
+          >
             {{ form().submitting() ? 'Sending…' : 'Place order' }}
           </button>
         </div>
