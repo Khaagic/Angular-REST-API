@@ -28,7 +28,7 @@
       >
     </a>
     @if (auth.user(); as user) {
-      <button class="link" type="button" (click)="logout()">
+      <button class="link" type="button" (click)="logoutDialog.open()">
         <span class="name">{{ user.name }}</span>Log out
       </button>
     } @else {
@@ -36,3 +36,12 @@
     }
   </nav>
 </header>
+
+<app-confirm-dialog
+  #logoutDialog
+  title="Log out?"
+  text="You need to log in again to see your orders."
+  yesText="Log out"
+  noText="Stay logged in"
+  (confirmed)="logout()"
+/>

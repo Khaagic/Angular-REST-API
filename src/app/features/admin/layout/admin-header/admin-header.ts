@@ -3,10 +3,11 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { toApiError } from '../../../../core/api/api-error';
 import { AuthStore } from '../../../../core/auth/auth-store';
 import { ToastStore } from '../../../../core/toast/toast-store';
+import { ConfirmDialog } from '../../../../shared/ui/confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-admin-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [ConfirmDialog, RouterLink, RouterLinkActive],
   styleUrl: './admin-header.css',
   template: `
     <header>
@@ -23,9 +24,18 @@ import { ToastStore } from '../../../../core/toast/toast-store';
         >
         <span class="space"></span>
         <a routerLink="/">View shop</a>
-        <button type="button" (click)="logout()">Log out</button>
+        <button type="button" (click)="logoutDialog.open()">Log out</button>
       </nav>
     </header>
+
+    <app-confirm-dialog
+      #logoutDialog
+      title="Log out?"
+      text="You need to log in again to manage the shop."
+      yesText="Log out"
+      noText="Stay logged in"
+      (confirmed)="logout()"
+    />
   `,
 })
 export class AdminHeader {

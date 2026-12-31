@@ -1,6 +1,7 @@
 import { Component, ElementRef, effect, inject, viewChild } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CartStore } from '../../../features/cart/cart-store';
+import { ConfirmDialog } from '../../../shared/ui/confirm-dialog/confirm-dialog';
 import { toApiError } from '../../api/api-error';
 import { AuthStore } from '../../auth/auth-store';
 import { MotionStore } from '../../motion/motion-store';
@@ -8,7 +9,7 @@ import { ToastStore } from '../../toast/toast-store';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [ConfirmDialog, RouterLink, RouterLinkActive],
   styleUrl: './header.css',
   templateUrl: './header.html',
 })
