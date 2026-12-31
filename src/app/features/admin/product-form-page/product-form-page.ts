@@ -19,7 +19,7 @@ import { AsyncState } from '../../../shared/ui/async-state/async-state';
 import { FormField } from '../../../shared/ui/form-field/form-field';
 import { Product } from '../../products/product';
 import { ProductApi } from '../../products/product-api';
-import { ProductPicture } from '../../products/product-picture/product-picture';
+import { ProductPicture } from '../../products/components/product-picture/product-picture';
 import { AdminApi } from '../admin-api';
 
 /** What the form holds. A select always gives text, so categoryId is text here. */

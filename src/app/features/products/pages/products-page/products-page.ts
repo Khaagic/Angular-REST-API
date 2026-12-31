@@ -1,12 +1,12 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { keepLast } from '../../../core/api/keep-last';
-import { toPageNumber } from '../../../core/api/page';
-import { AsyncState } from '../../../shared/ui/async-state/async-state';
-import { Pagination } from '../../../shared/ui/pagination/pagination';
-import { SearchBox } from '../../../shared/ui/search-box/search-box';
-import { ProductApi } from '../product-api';
-import { ProductCard } from '../product-card/product-card';
+import { keepLast } from '../../../../core/api/keep-last';
+import { toPageNumber } from '../../../../core/api/page';
+import { AsyncState } from '../../../../shared/ui/async-state/async-state';
+import { Pagination } from '../../../../shared/ui/pagination/pagination';
+import { SearchBox } from '../../../../shared/ui/search-box/search-box';
+import { ProductApi } from '../../product-api';
+import { ProductCard } from '../../components/product-card/product-card';
 
 @Component({
   selector: 'app-products-page',

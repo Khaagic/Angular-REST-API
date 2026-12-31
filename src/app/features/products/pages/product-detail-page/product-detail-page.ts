@@ -9,12 +9,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AsyncState } from '../../../shared/ui/async-state/async-state';
-import { QuantityInput } from '../../../shared/ui/quantity-input/quantity-input';
-import { AddToCart } from '../../cart/add-to-cart';
-import { CartStore } from '../../cart/cart-store';
-import { ProductApi } from '../product-api';
-import { ProductPicture } from '../product-picture/product-picture';
+import { AsyncState } from '../../../../shared/ui/async-state/async-state';
+import { QuantityInput } from '../../../../shared/ui/quantity-input/quantity-input';
+import { AddToCart } from '../../../cart/add-to-cart';
+import { CartStore } from '../../../cart/cart-store';
+import { ProductApi } from '../../product-api';
+import { ProductPicture } from '../../components/product-picture/product-picture';
 
 @Component({
   selector: 'app-product-detail-page',

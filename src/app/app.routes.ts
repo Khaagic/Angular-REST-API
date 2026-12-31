@@ -24,13 +24,15 @@ export const routes: Routes = [
         path: 'products',
         title: 'Products | Mini Shop',
         loadComponent: () =>
-          import('./features/products/products-page/products-page').then((m) => m.ProductsPage),
+          import('./features/products/pages/products-page/products-page').then(
+            (m) => m.ProductsPage,
+          ),
       },
       {
         path: 'products/:id',
         title: 'Product | Mini Shop',
         loadComponent: () =>
-          import('./features/products/product-detail-page/product-detail-page').then(
+          import('./features/products/pages/product-detail-page/product-detail-page').then(
             (m) => m.ProductDetailPage,
           ),
       },

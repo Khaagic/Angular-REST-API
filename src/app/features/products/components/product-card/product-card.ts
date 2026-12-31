@@ -1,9 +1,9 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, ElementRef, computed, inject, input, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AddToCart } from '../../cart/add-to-cart';
-import { Product } from '../product';
-import { ProductApi } from '../product-api';
+import { AddToCart } from '../../../cart/add-to-cart';
+import { Product } from '../../product';
+import { ProductApi } from '../../product-api';
 import { ProductPicture } from '../product-picture/product-picture';
 
 @Component({

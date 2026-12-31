@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { PauseOffScreen } from '../../../shared/motion/pause-off-screen';
 import { AddToCart } from '../../cart/add-to-cart';
 import { Product } from '../../products/product';
-import { ProductPicture } from '../../products/product-picture/product-picture';
+import { ProductPicture } from '../../products/components/product-picture/product-picture';
 
 /** Tabs with the newest products. The thin line on a tab is the clock: when it is full, the next tab opens. */
 @Component({
